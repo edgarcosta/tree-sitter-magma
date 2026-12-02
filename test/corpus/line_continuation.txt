@@ -42,3 +42,88 @@ x := Order(G) +\
         function: (identifier)
         arguments: (argument_list
           argument: (identifier))))))
+
+================================================================================
+Continued ordinary names and keyword prefixes
+================================================================================
+
+fo\
+o := 1;
+sp\
+  ace := 2;
+ta\
+	b := 3;
+mu\
+\
+ l\
+ ti := 4;
+i\
+fx := 5;
+ret\
+urnValue := 6;
+r\
+ep := 7;
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer)))
+
+================================================================================
+Continued function name, parameter, return keyword and call
+================================================================================
+
+function fo\
+o(va\
+ lue)
+    re\
+turn va\
+ lue;
+end function;
+fo\
+o(1);
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (return_statement (identifier)))))
+  (expression_statement (call function: (identifier) arguments: (argument_list argument: (integer)))))
+
+================================================================================
+Continued constructor names and word operator
+================================================================================
+
+square := fu\
+nc<x | x^2>;
+change := pr\
+oc<~x | x>;
+assert 3 e\
+q 3;
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment left: (identifier) right: (constructor name: (identifier) (identifier) (constructor_elements (binary_operator left: (identifier) right: (integer)))))
+  (assignment left: (identifier) right: (constructor name: (identifier) (unary_operator right: (identifier)) (constructor_elements (identifier))))
+  (assert_statement (binary_operator left: (integer) right: (integer))))
+
+================================================================================
+Quoted continuations retain their spelling
+================================================================================
+
+'fo\
+o' := 1;
+'fo\
+ o' := 2;
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment left: (identifier) right: (integer))
+  (assignment left: (identifier) right: (integer)))

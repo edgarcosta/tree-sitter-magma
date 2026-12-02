@@ -53,7 +53,7 @@
 
 ;; After a comma, the current parser represents `default` as a match identifier.
 ((case_constructor match: (identifier) @keyword.conditional)
- (#eq? @keyword.conditional "default"))
+ (#match? @keyword.conditional "^d(\\\\\\n[ \\t]*)*e(\\\\\\n[ \\t]*)*f(\\\\\\n[ \\t]*)*a(\\\\\\n[ \\t]*)*u(\\\\\\n[ \\t]*)*l(\\\\\\n[ \\t]*)*t$"))
 
 ;; `rep` is an ordinary identifier except when extracting a representative.
 (representative_of_set . (identifier) @keyword.operator)
@@ -118,7 +118,7 @@
     (constructor_options
       ":"
       [(identifier) @variable.parameter "," (comment) (simple_assignment)]*))?)
- (#eq? @function.builtin "func"))
+ (#match? @function.builtin "^f(\\\\\\n[ \\t]*)*u(\\\\\\n[ \\t]*)*n(\\\\\\n[ \\t]*)*c$"))
 ((constructor
   name: (identifier) @function.builtin
   "<"
@@ -129,6 +129,6 @@
     (constructor_options
       ":"
       [(identifier) @variable.parameter "," (comment) (simple_assignment)]*))?)
- (#eq? @function.builtin "proc"))
+ (#match? @function.builtin "^p(\\\\\\n[ \\t]*)*r(\\\\\\n[ \\t]*)*o(\\\\\\n[ \\t]*)*c$"))
 (map_constructor domain_element: (identifier) @variable.parameter)
 "recformat" @function.builtin

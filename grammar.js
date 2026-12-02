@@ -65,8 +65,7 @@ module.exports = grammar({
     supertypes: $ => [
 	$._simple_statement,
 	$._compound_statement,
-	// $.expression,
-	$.primary_expression,
+	$.expression,
 	$.parameter,
 	$.aggregate
     ],
@@ -125,58 +124,58 @@ module.exports = grammar({
 	),
 
 	expression_statement: $ => commaSep1(
-	    choice($.primary_expression, $.print_level_statement)),
+	    choice($.expression, $.print_level_statement)),
 
 	return_statement: $ => seq(
-	    "return",
-	    optional(commaSep1($.primary_expression))
+	    wordToken("return"),
+	    optional(commaSep1($.expression))
 	),
 
 
 	break_statement: $ => seq(
-	    prec.left('break'),
+	    prec.left(wordToken('break')),
 	    optional($.identifier)
 	),
 
 	continue_statement: $ => seq(
-	    prec.left('continue'),
+	    prec.left(wordToken('continue')),
 	    optional($.identifier)
 	),
 
 	eval_expression: $ => prec.left(PREC.eval, seq(
-	    'eval',
+	    wordToken('eval'),
 	    // can be anything that evaluates to a string!
-	    $.primary_expression
+	    $.expression
 	)),
 
 	print_statement: $ => seq(
-	    choice('print', 'printf', 'fprintf'),
-	    commaSep1(choice($.primary_expression, $.print_level_statement))
+	    choice(wordToken('print'), wordToken('printf'), wordToken('fprintf')),
+	    commaSep1(choice($.expression, $.print_level_statement))
 	),
 
 	vprint_statement: $ => seq(
-	    choice('vprint', 'vprintf'),
+	    choice(wordToken('vprint'), wordToken('vprintf')),
 	    field('flag', $.identifier),
-	    optional(seq(',', field('n', $.primary_expression))),
+	    optional(seq(',', field('n', $.expression))),
 	    ':',
-	    commaSep1(choice($.primary_expression, $.print_level_statement))
+	    commaSep1(choice($.expression, $.print_level_statement))
 	),
 
 	read_statement: $ => seq(
-	    choice('read', 'readi'),
+	    choice(wordToken('read'), wordToken('readi')),
 	    field('identifier', $.identifier),
-	    optional(seq(',', field('prompt', $.primary_expression)))
+	    optional(seq(',', field('prompt', $.expression)))
 	),
 
 	print_level_statement: $ => seq(
-	    $.primary_expression,
+	    $.expression,
 	    ':',
-	    choice('Default' , 'Maximal', 'Minimal', 'Magma', 'Hex', 'Latex')
+	    choice(wordToken('Default') , wordToken('Maximal'), wordToken('Minimal'), wordToken('Magma'), wordToken('Hex'), wordToken('Latex'))
 	),
 	
 	assert_statement: $ => seq(
-	    choice('assert', 'assert2', 'assert3'),
-	    $.primary_expression,
+	    choice(wordToken('assert'), wordToken('assert2'), wordToken('assert3')),
+	    $.expression,
 	),
 
 	require_statement: $ => choice(
@@ -185,25 +184,25 @@ module.exports = grammar({
 	),
 
 	_require: $ => seq(
-	    'require',
-	    $.primary_expression,
+	    wordToken('require'),
+	    $.expression,
 	    ':',
-	    commaSep1($.primary_expression),
+	    commaSep1($.expression),
 	),
 	
 	_require_cond: $ => seq(
-	    choice('requirege', 'requirerange'),
-	    commaSep1($.primary_expression)
+	    choice(wordToken('requirege'), wordToken('requirerange')),
+	    commaSep1($.expression)
 	),
 
 	time_statement: $ => seq(
-	    'time',
+	    wordToken('time'),
 	    // _statement requires a semicolon, so using it here would require two!
 	    choice($._simple_statement, $._compound_statement)
 	),
 
 	vtime_statement: $ => seq(
-	    'vtime',
+	    wordToken('vtime'),
 	    field('flag', $.identifier),
 	    optional(seq(',', field('n', $.integer))),
 	    ':',
@@ -212,7 +211,7 @@ module.exports = grammar({
 	
 	
 	declare_statement: $ => prec.left(seq(
-	    'declare',
+	    wordToken('declare'),
 	    choice(
 		$.attribute_declaration,
 		$.type_declaration,
@@ -221,12 +220,12 @@ module.exports = grammar({
 
 	// MAYBE: should these be directives? This is purely organizational, doesn't affect parsing directly.
 	local_statement: $ => seq(
-	    'local',
-	    commaSep1($.primary_expression),
+	    wordToken('local'),
+	    commaSep1($.expression),
 	),
 	
 	attribute_declaration: $ => seq(
-	    'attributes',
+	    wordToken('attributes'),
 	    field('category', $.identifier),
 	    ':',
 	    field('attribute',
@@ -234,37 +233,37 @@ module.exports = grammar({
 	),
 
 	type_declaration: $ => seq(
-	    'type',
+	    wordToken('type'),
 	    $.type,
 	    optional(seq(
 		':', commaSep1(field('supertype', $.identifier))))
 	),
 
 	verbosity_declaration: $ => seq(
-	    'verbose',
+	    wordToken('verbose'),
 	    field('function', $.identifier),
 	    ',',
 	    field('level', $.integer)
 	),
 
 	try_catch_statement: $ => seq(
-	    'try',
+	    wordToken('try'),
 	    $.block,
-	    'catch',
+	    wordToken('catch'),
 	    field('error', $.identifier),
 	    optional($.block),
-	    'end',
-	    'try',
+	    wordToken('end'),
+	    wordToken('try'),
 	),
 
 	error_statement: $ => seq(
-	    'error',
+	    wordToken('error'),
 	    choice(
-		commaSep1($.primary_expression),
-		seq('if',
-		    field('condition', $.primary_expression),
+		commaSep1($.expression),
+		seq(wordToken('if'),
+		    field('condition', $.expression),
 		    ',',
-		    commaSep1($.primary_expression)))
+		    commaSep1($.expression)))
 	),
 
 	// MAYBE: consider moving 'not' to separate function
@@ -280,8 +279,8 @@ module.exports = grammar({
 	    ];
 	    // @ts-ignore
 	    return choice(...table.map(([operator, precedence]) => prec.left(precedence, seq(
-		field('operator', operator),
-		field('right', $.primary_expression),
+		field('operator', wordToken(operator)),
+		field('right', $.expression),
 	    ))));
 	},
 
@@ -323,25 +322,25 @@ module.exports = grammar({
 
 	    // @ts-ignore
 	    return choice(...table.map(([fn, operator, precedence]) => fn(precedence, seq(
-		field('left', $.primary_expression),
+		field('left', $.expression),
 		// @ts-ignore
-		field('operator', operator),
-		field('right', $.primary_expression),
+		field('operator', wordToken(operator)),
+		field('right', $.expression),
 	    ))));
 	},
 	
 	group_relation : $ => prec.left(PREC.eq, seq(
-	    field('left', $.primary_expression),
+	    field('left', $.expression),
 	    '=',
-	    field('right', $.primary_expression)
+	    field('right', $.expression)
 	)),
 	
 	ternary_operator: $ => prec.right(PREC.ternary, seq(
-	    field('conditional', $.primary_expression),
-	    'select',
-	    field('then', $.primary_expression),
-	    'else',
-	    field('else', $.primary_expression))
+	    field('conditional', $.expression),
+	    wordToken('select'),
+	    field('then', $.expression),
+	    wordToken('else'),
+	    field('else', $.expression))
 	),
 
 	reduct_operator: $ => {
@@ -350,16 +349,16 @@ module.exports = grammar({
 	    // @ts-ignore
 	    return choice(...table.map((sym) => prec.left(PREC.reduct, seq(
 		field('operator', '&' + sym),
-		field('right', $.primary_expression),
+		field('right', $.expression),
 	    ))));
 	},
 	
 	where_expression: $ => prec.left(PREC.where, seq(
-	    field('value', $.primary_expression),
-	    'where',
+	    field('value', $.expression),
+	    wordToken('where'),
 	    commaSep1(field('variables', choice($.identifier, $.anonymous_identifier))),
-	    field('operator', choice('is', ':=')),
-	    field('definition', $.primary_expression),
+	    field('operator', choice(wordToken('is'), ':=')),
+	    field('definition', $.expression),
 	)),
 	
 	boolean_operator: $ => {
@@ -370,10 +369,10 @@ module.exports = grammar({
 	    ];
 	    // @ts-ignore
 	    return choice(...table.map(([operator, precedence]) => prec.left(precedence, seq(
-		field('left', $.primary_expression),
+		field('left', $.expression),
 		// @ts-ignore
-		field('operator', operator),
-		field('right', $.primary_expression),
+		field('operator', wordToken(operator)),
+		field('right', $.expression),
 	    ))));
 	},
 	
@@ -392,36 +391,36 @@ module.exports = grammar({
 	    $.import_directive,
 	),
 	
-	clear: $ => 'clear',
-	freeze: $ => 'freeze',
+	clear: $ => wordToken('clear', true),
+	freeze: $ => wordToken('freeze', true),
 
 	exit_directive: $ => seq(
-	    choice('quit', 'exit'),
-	    optional($.primary_expression)
+	    choice(wordToken('quit'), wordToken('exit')),
+	    optional($.expression)
 	),
 	
 	forward: $ => seq(
-	    'forward',
+	    wordToken('forward'),
 	    commaSep1($.identifier)
 	),
 
 	delete: $ => seq(
-	    'delete',
-	    commaSep1($.primary_expression)
+	    wordToken('delete'),
+	    commaSep1($.expression)
 	),
 
 	load_directive: $ => seq(
-	    choice('load', 'iload'),
+	    choice(wordToken('load'), wordToken('iload')),
 	    choice($.string, $.identifier),
 	),
 
 	save_directive: $ => seq(
-	    choice('save', 'restore'),
+	    choice(wordToken('save'), wordToken('restore')),
 	    $.string
 	),
 
 	import_directive: $ => seq(
-	    'import',
+	    wordToken('import'),
 	    optional('!'), 
 	    field('filename', $.string),
 	    ':',
@@ -430,17 +429,15 @@ module.exports = grammar({
 
 	// --- Expressions ---
 
-	// expression: $ => $.primary_expression,
-
 	parenthesized_expression: $ => prec(
 	    PREC.parenthesized_expression,
 	    seq(
 		'(',
-		$.primary_expression,
+		$.expression,
 		')'
 	    )),
 
-	primary_expression: $ => choice(
+	expression: $ => choice(
 	    $.identifier,
 	    $.anonymous_identifier,
 	    $.integer,
@@ -472,8 +469,8 @@ module.exports = grammar({
 	),
 
 	
-	true: _ => 'true',
-	false: _ => 'false',
+	true: _ => wordToken('true', true),
+	false: _ => wordToken('false', true),
 	
 	_definition: $ => choice(
 	    $.function_definition,
@@ -483,10 +480,10 @@ module.exports = grammar({
 
 	// Function definition - semantic validation should ensure it has a return statement with expression
 	function_definition: $ => seq(
-	    'function',
+	    wordToken('function'),
 	    $._function_contents,
-	    'end',
-	    'function',
+	    wordToken('end'),
+	    wordToken('function'),
 	),
 
 	// introduce this partly for refactoring, partly to target with
@@ -494,20 +491,20 @@ module.exports = grammar({
 	
 	_function_contents: $ => seq(
 	    optional(field('name', $.identifier)),
-	    field('parameters', $.parameters),
+	    field('parameters', alias($._function_parameters, $.parameters)),
 	    field('body', optional($.block)),
 	),
 	
 	procedure_definition: $ => seq(
-	    'procedure',
-	    $._function_contents,
-	    'end',
-	    'procedure',
+	    wordToken('procedure'),
+	    optional(field('name', $.identifier)),
+	    field('parameters', $.parameters),
+	    field('body', optional($.block)),
+	    wordToken('end'),
+	    wordToken('procedure'),
 	),
 
-	_parameter_list: $ => choice(
-	    seq(commaSep1($.parameter), optional($._optional_parameters)),
-	    $._optional_parameters),
+	_function_parameters: $ => routineParameters($, choice($.identifier, '...')),
 
 	_optional_parameters: $ => seq(
 	    ':',
@@ -516,15 +513,10 @@ module.exports = grammar({
 		     )
 	),
 	
-	parameters: $ => seq(
-	    '(',
-	    optional($._parameter_list),
-	    ')'
-	),
+	parameters: $ => routineParameters($, $.parameter),
 
 	parameter: $ => choice(
 	    $.identifier,
-	    $.typed_identifier,
 	    $.ref_identifier,
 	    '...'
 	),
@@ -545,11 +537,11 @@ module.exports = grammar({
 	optional_parameter: $ => seq(
 	    field('name', $.identifier),
 	    ':=',
-	    field('value', $.primary_expression),
+	    field('value', $.expression),
 	),
 
 	intrinsic_definition: $ => seq(
-	    'intrinsic',
+	    wordToken('intrinsic'),
 	    field('name', $.identifier),
 	    field('parameters', $._intrinsic_parameters),
 	    optional('[~]'),
@@ -557,8 +549,8 @@ module.exports = grammar({
 	    // this is to make it easier to indent properly
 	    field('docstring', $.doc_string),
 	    field('body', optional($.block)),
-	    'end',
-	    'intrinsic'
+	    wordToken('end'),
+	    wordToken('intrinsic')
 	),
 	doc_string: $ => token(seq('{',/(?:[^\\}]|\\.)*/, '}',
 	    optional(';'))),
@@ -614,7 +606,7 @@ module.exports = grammar({
 
 	argument_list: $ => seq(
 	    '(',
-	    optional(commaSep1(field('argument', $.primary_expression))),
+	    optional(commaSep1(field('argument', $.expression))),
 	    optional($._optional_argument_list),
 	    ')',
 	),
@@ -626,7 +618,7 @@ module.exports = grammar({
 	optional_argument: $ => seq(
 	    field('argument', $.identifier),
 	    optional(seq(':=',
-			 field('default_value', $.primary_expression)))
+			 field('default_value', $.expression)))
 	),
 
 	_assignment: $ => choice(
@@ -645,19 +637,19 @@ module.exports = grammar({
 
 	    return choice(...table.map((symbol) =>
 		seq(
-		    field('left', $.primary_expression),
+		    field('left', $.expression),
 		    field('operator', symbol + ':='),
-		    field('right', $.primary_expression)
+		    field('right', $.expression)
 		)));
 	},
 
 	_left_hand_side: $ => commaSep1(
 	    field('left', choice(
-		$.primary_expression,
+		$.expression,
 		$.anonymous_constructor
 	    ))),
 
-	_right_hand_side: $ => commaSep1(field('right', $.primary_expression)),
+	_right_hand_side: $ => commaSep1(field('right', $.expression)),
 
 	anonymous_constructor: $ => seq(
 	    $.anonymous_identifier,
@@ -689,16 +681,16 @@ module.exports = grammar({
 	
 	_backquote: $ => seq(
 	    prec.left(PREC.backquote, seq(
-		$.primary_expression,
+		$.expression,
 		'`',
 		$.identifier))
 	),
 
 	_double_backquote: $ => seq(
 	    prec.left(PREC.backquote, seq(
-		$.primary_expression,
+		$.expression,
 		'``',
-		$.primary_expression))
+		$.expression))
 	),
 
 	// Constructors
@@ -713,8 +705,8 @@ module.exports = grammar({
 	    field('name', $.identifier),
 	    '<',
 	    choice(
-		commaSep1($.primary_expression),
-		seq(optional(commaSep1($.primary_expression)),
+		commaSep1($.expression),
+		seq(optional(commaSep1($.expression)),
 		    optional($.constructor_elements),
 		    optional($.constructor_options),
 		   )),
@@ -724,7 +716,7 @@ module.exports = grammar({
 	simple_assignment: $ => seq(
 	    field('name', identifierOrRep($)),
 	    ':=',
-	    field('value', $.primary_expression)
+	    field('value', $.expression)
 	),
 
 	constructor_elements: $ => seq(
@@ -734,7 +726,7 @@ module.exports = grammar({
 	    // as well as optional arguments in func
 	    '|',
 	    optional(commaSep1(
-		choice($.primary_expression,
+		choice($.expression,
 		       $.simple_assignment,
 		       $.map_constructor)))
 	),
@@ -742,40 +734,40 @@ module.exports = grammar({
 	constructor_options: $ => seq(
 	    ':',
 	    optional(commaSep1(
-		choice($.primary_expression,
+		choice($.expression,
 		       $.simple_assignment)))
 	),
 
 	map_constructor: $ => seq(
-	    field('domain_element', $.primary_expression),
+	    field('domain_element', $.expression),
 	    ':->',
-	    field('image', $.primary_expression)
+	    field('image', $.expression)
 	),
 	
 	field_definition: $ => seq(
 	    field('name', $.identifier),
 	    ':',
-	    field('type', $.primary_expression)
+	    field('type', $.expression)
 	),
 
 	recformat_constructor: $ => seq(
-	    'recformat',
+	    wordToken('recformat'),
 	    '<',
 	    commaSep1(choice($.field_definition, $.identifier)),
 	    '>'
 	),
 
 	case_constructor: $ => seq(
-	    'case',
+	    wordToken('case'),
 	    '<',
-	    $.primary_expression,
+	    $.expression,
 	    '|',
 	    commaSep1(seq(
-		field('match', $.primary_expression),
+		field('match', $.expression),
 		':',
-		field('consequence', $.primary_expression))),
-	    optional(seq('default', ':',
-			 field('default', $.primary_expression))),
+		field('consequence', $.expression))),
+	    optional(seq(wordToken('default'), ':',
+			 field('default', $.expression))),
 	    '>'
 	),
 
@@ -787,7 +779,7 @@ module.exports = grammar({
 
 	cycle_or_commutator: $ => seq(
 	    '(',
-	    commaSep2($.primary_expression),
+	    commaSep2($.expression),
 	    ')'
 	),
     
@@ -811,80 +803,80 @@ module.exports = grammar({
 	),
 	
 	if_statement: $ => seq(
-	    'if',
-	    field('condition', $.primary_expression),
-	    'then',
+	    wordToken('if'),
+	    field('condition', $.expression),
+	    wordToken('then'),
 	    optional(field('consequence', $.block)),
 	    repeat(field('elif', $.elif_clause)),
 	    optional(field('default', $.else_clause)),
-	    'end',
-	    'if'
+	    wordToken('end'),
+	    wordToken('if')
 	),
 
 	elif_clause: $ => seq(
-	    'elif',
-	    field('condition', $.primary_expression),
-	    'then',
+	    wordToken('elif'),
+	    field('condition', $.expression),
+	    wordToken('then'),
 	    optional(field('consequence', $.block)),
 	),
 
 	else_clause: $ => seq(
-	    'else',
+	    wordToken('else'),
 	    optional(field('consequence', $.block)),
 	),
 
 	
 	for_statement: $ => seq(
-	    'for',
+	    wordToken('for'),
 	    field('quantifier', $.for_quantifier),
-	    'do',
+	    wordToken('do'),
 	    field('body', $.block),
-	    'end',
-	    'for'
+	    wordToken('end'),
+	    wordToken('for')
 	),
 
 	for_quantifier: $ => choice(
 	    commaSep1(seq(identifierOrRep($),
-		':=', field('from', $.primary_expression),
-		'to', field('to', $.primary_expression),
+		':=', field('from', $.expression),
+		wordToken('to'), field('to', $.expression),
 		optional(seq(
-		    'by', field('by', $.primary_expression)))
+		    wordToken('by'), field('by', $.expression)))
 			 )),
-	    choice(commaSep1($.primary_expression),
-		   seq('random', commaSep1($.identifier), 'in', $.primary_expression))
+	    choice(commaSep1($.expression),
+		   seq(wordToken('random'), commaSep1($.identifier), wordToken('in'), $.expression))
 	),
 
 	while_statement: $ => seq(
-	    'while',
-	    field('condition', $.primary_expression),
-	    'do',
+	    wordToken('while'),
+	    field('condition', $.expression),
+	    wordToken('do'),
 	    field('body', $.block),
-	    'end',
-	    'while',
+	    wordToken('end'),
+	    wordToken('while'),
 	),
 	
 	repeat_statement: $ => seq(
-	    'repeat',
+	    wordToken('repeat'),
 	    field('body', $.block),
-	    'until',
-	    field('condition', $.primary_expression),
+	    wordToken('until'),
+	    field('condition', $.expression),
 	),
 	
 
 	// MAYBE: consider renaming "matchee"
 	case_statement: $ => seq(
-	    'case',
-	    field('matchee', $.primary_expression),
+	    wordToken('case'),
+	    field('matchee', $.expression),
 	    ':',
 	    repeat1($.when_clause),
-	    optional(seq('else', optional(':'), field('else', $.block))),
-	    'end',
-	    'case',
+	    optional(seq(wordToken('else'), optional(':'), field('else', $.block))),
+	    wordToken('end'),
+	    wordToken('case'),
 	),
 	
 	when_clause: $ => seq(
-	    'when',
-	    field('match', commaSep1($.primary_expression)),
+	    wordToken('when'),
+	    field('match', commaSep1($.expression)),
 	    ':',
 	    field('consequence', optional($.block))
 	),
@@ -900,11 +892,6 @@ module.exports = grammar({
 	
 	
 	// Basic tokens:
-	
-	// handles regular identifiers as well as quoted ones (e.g., foo, 'foo', or even 'foo.1 + 2')
-	// also need to manually add in keywords which are not reserved
-	// see https://magma.maths.usyd.edu.au/magma/handbook/text/85
-	identifier: $ => /(?:'[^']*'|[_a-zA-Z]+[a-zA-Z0-9_]*)/, 
 	
 	anonymous_identifier: _ => '_',
 
@@ -931,9 +918,9 @@ module.exports = grammar({
 	multiset: $ => aggregate_of($, '{*', '*}', true),
 
 	two_tuple: $ => prec.left(PREC.arrow, seq(
-	    field('left', $.primary_expression),
+	    field('left', $.expression),
 	    '->',
-	    field('right', $.primary_expression)
+	    field('right', $.expression)
 	)),
 
 				     
@@ -942,8 +929,8 @@ module.exports = grammar({
 	iter_var: $ => seq(
 	    commaSep1(field('variable', $.identifier)),
 	    field('index', optional(seq('->', $.identifier))),
-	    'in',
-	    $.primary_expression
+	    wordToken('in'),
+	    $.expression
 	),
 	
 	aggregate: $ => choice(
@@ -960,10 +947,10 @@ module.exports = grammar({
 
 
 	range: $ => seq(
-	    field('start', $.primary_expression),
+	    field('start', $.expression),
 	    '..',
-	    field('end', $.primary_expression),
-	    optional(seq('by', field('by', $.primary_expression)))
+	    field('end', $.expression),
+	    optional(seq(wordToken('by'), field('by', $.expression)))
 	),
 
 
@@ -974,7 +961,7 @@ module.exports = grammar({
 	),
 
 	quantified_set: $ => seq(
-	    choice('exists', 'forall'),
+	    choice(wordToken('exists'), wordToken('forall')),
 	    optional(seq(
 		'(',
 		commaSep1($.identifier),
@@ -982,13 +969,13 @@ module.exports = grammar({
 	    $.set
 	),
 
-	random_element_of_set: $ => seq('random', $.set),
+	random_element_of_set: $ => seq(wordToken('random'), $.set),
 
 	representative_of_set: $ => seq(repIdentifier($), $.set),
 
 	
 	seq_slice: $ => prec.left(PREC.sq_bracket, seq(
-	    field('parent', $.primary_expression),
+	    field('parent', $.expression),
 	    commaSep1($.seqenum))
 	),
 
@@ -1010,10 +997,25 @@ module.exports = grammar({
 	// Matches double-quoted strings with backslash escape sequences
 	string: $ => /"[^"\\]*(?:\\(.|\r?\n)[^"\\]*)*"/,
 
+	// The word token follows word terminals so equal-length keywords win lexical ties.
+	// Indentation after a splice remains part of a quoted name.
+	identifier: $ => /(?:'[^']*'|[_a-zA-Z](?:[a-zA-Z0-9_]|(?:\\\n[ \t]*)+[a-zA-Z0-9_])*)/,
+
     },
 
 });
 
+
+function routineParameters($, parameter) {
+    return seq(
+        '(',
+        optional(choice(
+            seq(commaSep1(parameter), optional($._optional_parameters)),
+            $._optional_parameters,
+        )),
+        ')',
+    );
+}
 
 // Stolen from tree-sitter-python:
 /**
@@ -1040,7 +1042,7 @@ function commaSep2(rule) {
    // Function sets: {!1, 2, 3!}
 	    seq(
 		'{!',
-		optional(commaSep1($.primary_expression)),
+		optional(commaSep1($.expression)),
 		'!}'
 	    )
 
@@ -1051,16 +1053,16 @@ function sep1(rule, separator) {
     return seq(rule, repeat(seq(separator, rule)));
 }
 
-// `rep` is a soft keyword: reserved only before a set literal (see
-// `representative_of_set`), usable as a regular identifier everywhere else.
-// The literal `'rep'` aliased to `$.identifier` causes tree-sitter's
-// keyword-extraction machinery to treat `rep` as a keyword when parsing a
-// `representative_of_set`, and as an identifier otherwise. The four call
-// sites below (primary_expression, _callable, _simple_assignment,
-// for_quantifier) are the positions where `rep` can appear as an ordinary
-// name; it is possible there is a cleaner way to achieve the same effect.
+// Keyword extraction must recognize the same LF splices as ordinary names.
+function wordToken(word, named = false) {
+    if (!/^[A-Za-z][A-Za-z0-9]*$/.test(word)) return word;
+    const rule = token(new RegExp(word.split('').join('(?:\\\\\\n[ \\t]*)*')));
+    return named ? rule : alias(rule, word);
+}
+
+// `rep` is also an identifier outside representative-of-set expressions.
 function repIdentifier($) {
-    return alias('rep', $.identifier);
+    return alias(wordToken('rep'), $.identifier);
 }
 
 function identifierOrRep($) {
@@ -1072,12 +1074,12 @@ function aggregate_of($, left, right, has_universe) {
 	    left,
 	    // universe
 	    optional(has_universe ? seq(
-		field('universe', $.primary_expression),
+		field('universe', $.expression),
 		'|'
 	    ) : seq()),
 	    // elements
 	    optional(
-		choice(commaSep1($.primary_expression), $.range)
+		choice(commaSep1($.expression), $.range)
 	    ),
 	    // specify parent(s) of element(s)
 	    optional(
@@ -1085,7 +1087,7 @@ function aggregate_of($, left, right, has_universe) {
 		    $.iter_vars,
 		    // conditions
 		    optional(
-			seq('|', field('condition', $.primary_expression)))
+			seq('|', field('condition', $.expression)))
 		   )),
 	    right
 	);

@@ -103,3 +103,20 @@ item`/* first */child`/* middle */make(1)`/* final */finish(2);
 //                                                   ^ reference.call
 item`/* selected */field;
 (item`/* selected */hidden)(1);
+
+continued := fu\
+ nc<x | x>;
+continued_action := pr\
+ oc<~x | x>;
+fake := func\
+ tional<x | x>;
+function fo\
+o()
+    return 1;
+end function;
+fo\
+o();
+foo();
+// <- reference.call
+commented := func /* parameter */ <x | x>;
+// <- definition.function

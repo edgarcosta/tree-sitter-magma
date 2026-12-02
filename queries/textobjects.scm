@@ -16,6 +16,9 @@
 ;; Parameters
 (parameters) @parameter.outer
 (parameter) @parameter.inner
+;; Function parameters use a restricted rule outside the parameter supertype.
+(function_definition
+  parameters: (parameters [(identifier) "..."] @parameter.inner))
 
 ;; Arguments
 (argument_list) @parameter.outer

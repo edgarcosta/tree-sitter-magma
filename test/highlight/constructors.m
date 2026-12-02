@@ -65,3 +65,17 @@ case<1 | 1: 2, default: 0>;
 
 \(1,2);
 // <- punctuation.bracket
+
+fu\
+ nc<x : Scale := 2 | x>;
+//  ^ variable.parameter
+//      ^ variable.parameter
+pr\
+ oc<~x | x>;
+//   ^ variable.parameter
+func\
+ tional<x | x>;
+//      ^ variable
+case<1 | 1: 2, def\
+ ault: 0>;
+// <- keyword.conditional
