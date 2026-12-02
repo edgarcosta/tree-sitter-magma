@@ -81,6 +81,19 @@ fake := functional<x | x>;
 left, right := func<x | x>, 1;
 single := func<x | x>, 1;
 handlers[1](2);
+function fo\
+o() return 1; end function;
+fo\
+o();
+'qu\
+oted'();
+continued := fu\
+ nc<x | x>;
+continued_action := pr\
+ oc<~x | x>;
+not_callable := func\
+ tional<x | x>;
+commented := func /* parameter */ <x | x>;
 "#;
         let language = super::LANGUAGE.into();
         let query = tree_sitter::Query::new(&language, super::TAGS_QUERY).unwrap();
@@ -103,7 +116,21 @@ handlers[1](2);
                 .map(|capture| query.capture_names()[capture.index as usize])
                 .find(|role| role.starts_with("definition.") || role.starts_with("reference."))
                 .unwrap();
-            symbols.push((name.node.utf8_text(source.as_bytes()).unwrap(), role));
+            let text = name.node.utf8_text(source.as_bytes()).unwrap();
+            if text == "fo\\\no" {
+                assert_eq!(name.node.end_byte() - name.node.start_byte(), 5);
+                assert_eq!(
+                    name.node.end_position().row - name.node.start_position().row,
+                    1
+                );
+                assert_eq!(
+                    name.node.start_position().column,
+                    if role == "definition.function" { 9 } else { 0 }
+                );
+                assert_eq!(name.node.end_position().column, 1);
+                assert_eq!(name.node.named_child_count(), 0);
+            }
+            symbols.push((text, role));
         }
         assert_eq!(
             symbols,
@@ -122,6 +149,12 @@ handlers[1](2);
                 ("closure", "definition.function"),
                 ("change", "definition.function"),
                 ("action", "reference.call"),
+                ("fo\\\no", "definition.function"),
+                ("fo\\\no", "reference.call"),
+                ("'qu\\\noted'", "reference.call"),
+                ("continued", "definition.function"),
+                ("continued_action", "definition.function"),
+                ("commented", "definition.function"),
             ]
         );
     }

@@ -195,7 +195,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "return"
         },
         {
@@ -240,7 +248,15 @@
           "type": "PREC_LEFT",
           "value": 0,
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "b(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*k"
+              }
+            },
+            "named": false,
             "value": "break"
           }
         },
@@ -265,7 +281,15 @@
           "type": "PREC_LEFT",
           "value": 0,
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "c(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*e"
+              }
+            },
+            "named": false,
             "value": "continue"
           }
         },
@@ -290,7 +314,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "e(?:\\\\\\n[ \\t]*)*v(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l"
+              }
+            },
+            "named": false,
             "value": "eval"
           },
           {
@@ -307,15 +339,39 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "print"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*f"
+                }
+              },
+              "named": false,
               "value": "printf"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "f(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*f"
+                }
+              },
+              "named": false,
               "value": "fprintf"
             }
           ]
@@ -372,11 +428,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "v(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "vprint"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "v(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*f"
+                }
+              },
+              "named": false,
               "value": "vprintf"
             }
           ]
@@ -470,11 +542,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*d"
+                }
+              },
+              "named": false,
               "value": "read"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*i"
+                }
+              },
+              "named": false,
               "value": "readi"
             }
           ]
@@ -529,27 +617,75 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "D(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*f(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "Default"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "M(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*x(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l"
+                }
+              },
+              "named": false,
               "value": "Maximal"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "M(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l"
+                }
+              },
+              "named": false,
               "value": "Minimal"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "M(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*g(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*a"
+                }
+              },
+              "named": false,
               "value": "Magma"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "H(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*x"
+                }
+              },
+              "named": false,
               "value": "Hex"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "L(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*x"
+                }
+              },
+              "named": false,
               "value": "Latex"
             }
           ]
@@ -563,15 +699,39 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "assert"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*2"
+                }
+              },
+              "named": false,
               "value": "assert2"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*3"
+                }
+              },
+              "named": false,
               "value": "assert3"
             }
           ]
@@ -599,7 +759,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*q(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "require"
         },
         {
@@ -644,11 +812,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*q(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*g(?:\\\\\\n[ \\t]*)*e"
+                }
+              },
+              "named": false,
               "value": "requirege"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*q(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*g(?:\\\\\\n[ \\t]*)*e"
+                }
+              },
+              "named": false,
               "value": "requirerange"
             }
           ]
@@ -684,7 +868,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "time"
         },
         {
@@ -706,7 +898,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "v(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "vtime"
         },
         {
@@ -768,7 +968,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "d(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+              }
+            },
+            "named": false,
             "value": "declare"
           },
           {
@@ -795,7 +1003,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "l(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l"
+            }
+          },
+          "named": false,
           "value": "local"
         },
         {
@@ -829,7 +1045,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "a(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*b(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*s"
+            }
+          },
+          "named": false,
           "value": "attributes"
         },
         {
@@ -879,7 +1103,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*y(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "type"
         },
         {
@@ -942,7 +1174,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "v(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*b(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "verbose"
         },
         {
@@ -971,7 +1211,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*y"
+            }
+          },
+          "named": false,
           "value": "try"
         },
         {
@@ -979,7 +1227,15 @@
           "name": "block"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*h"
+            }
+          },
+          "named": false,
           "value": "catch"
         },
         {
@@ -1003,11 +1259,27 @@
           ]
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*y"
+            }
+          },
+          "named": false,
           "value": "try"
         }
       ]
@@ -1016,7 +1288,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r"
+            }
+          },
+          "named": false,
           "value": "error"
         },
         {
@@ -1051,7 +1331,15 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "i(?:\\\\\\n[ \\t]*)*f"
+                    }
+                  },
+                  "named": false,
                   "value": "if"
                 },
                 {
@@ -1110,7 +1398,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "n(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "not"
                 }
               },
@@ -1235,7 +1531,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*g(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*d"
+                    }
+                  },
+                  "named": false,
                   "value": "assigned"
                 }
               },
@@ -1438,7 +1742,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "d(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*v"
+                    }
+                  },
+                  "named": false,
                   "value": "div"
                 }
               },
@@ -1471,7 +1783,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "m(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*d"
+                    }
+                  },
+                  "named": false,
                   "value": "mod"
                 }
               },
@@ -1537,7 +1857,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "j(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n"
+                    }
+                  },
+                  "named": false,
                   "value": "join"
                 }
               },
@@ -1570,7 +1898,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "d(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*f(?:\\\\\\n[ \\t]*)*f"
+                    }
+                  },
+                  "named": false,
                   "value": "diff"
                 }
               },
@@ -1603,7 +1939,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "s(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*f(?:\\\\\\n[ \\t]*)*f"
+                    }
+                  },
+                  "named": false,
                   "value": "sdiff"
                 }
               },
@@ -1636,7 +1980,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "m(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "meet"
                 }
               },
@@ -1669,7 +2021,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "cat"
                 }
               },
@@ -1867,7 +2227,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "i(?:\\\\\\n[ \\t]*)*n"
+                    }
+                  },
+                  "named": false,
                   "value": "in"
                 }
               },
@@ -1900,7 +2268,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "n(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n"
+                    }
+                  },
+                  "named": false,
                   "value": "notin"
                 }
               },
@@ -1933,7 +2309,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "a(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*j"
+                    }
+                  },
+                  "named": false,
                   "value": "adj"
                 }
               },
@@ -1966,7 +2350,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "n(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*j"
+                    }
+                  },
+                  "named": false,
                   "value": "notadj"
                 }
               },
@@ -1999,7 +2391,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "s(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*b(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "subset"
                 }
               },
@@ -2032,7 +2432,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "n(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*b(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "notsubset"
                 }
               },
@@ -2065,7 +2473,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "g(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "gt"
                 }
               },
@@ -2098,7 +2514,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "g(?:\\\\\\n[ \\t]*)*e"
+                    }
+                  },
+                  "named": false,
                   "value": "ge"
                 }
               },
@@ -2131,7 +2555,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "l(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "lt"
                 }
               },
@@ -2164,7 +2596,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "l(?:\\\\\\n[ \\t]*)*e"
+                    }
+                  },
+                  "named": false,
                   "value": "le"
                 }
               },
@@ -2197,7 +2637,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "e(?:\\\\\\n[ \\t]*)*q"
+                    }
+                  },
+                  "named": false,
                   "value": "eq"
                 }
               },
@@ -2230,7 +2678,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "n(?:\\\\\\n[ \\t]*)*e"
+                    }
+                  },
+                  "named": false,
                   "value": "ne"
                 }
               },
@@ -2263,7 +2719,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "c(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*q"
+                    }
+                  },
+                  "named": false,
                   "value": "cmpeq"
                 }
               },
@@ -2296,7 +2760,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "c(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*e"
+                    }
+                  },
+                  "named": false,
                   "value": "cmpne"
                 }
               },
@@ -2357,7 +2829,15 @@
             }
           },
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "s(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*t"
+              }
+            },
+            "named": false,
             "value": "select"
           },
           {
@@ -2369,7 +2849,15 @@
             }
           },
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+              }
+            },
+            "named": false,
             "value": "else"
           },
           {
@@ -2603,7 +3091,15 @@
             }
           },
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "w(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+              }
+            },
+            "named": false,
             "value": "where"
           },
           {
@@ -2664,7 +3160,15 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "i(?:\\\\\\n[ \\t]*)*s"
+                    }
+                  },
+                  "named": false,
                   "value": "is"
                 },
                 {
@@ -2706,7 +3210,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "o(?:\\\\\\n[ \\t]*)*r"
+                    }
+                  },
+                  "named": false,
                   "value": "or"
                 }
               },
@@ -2739,7 +3251,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "x(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r"
+                    }
+                  },
+                  "named": false,
                   "value": "xor"
                 }
               },
@@ -2772,7 +3292,15 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "a(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+                    }
+                  },
+                  "named": false,
                   "value": "and"
                 }
               },
@@ -2827,12 +3355,18 @@
       ]
     },
     "clear": {
-      "type": "STRING",
-      "value": "clear"
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "c(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*r"
+      }
     },
     "freeze": {
-      "type": "STRING",
-      "value": "freeze"
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "f(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*z(?:\\\\\\n[ \\t]*)*e"
+      }
     },
     "exit_directive": {
       "type": "SEQ",
@@ -2841,11 +3375,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "q(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "quit"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "e(?:\\\\\\n[ \\t]*)*x(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*t"
+                }
+              },
+              "named": false,
               "value": "exit"
             }
           ]
@@ -2868,7 +3418,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "f(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*w(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "forward"
         },
         {
@@ -2902,7 +3460,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "d(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "delete"
         },
         {
@@ -2939,11 +3505,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "l(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*d"
+                }
+              },
+              "named": false,
               "value": "load"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "i(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*d"
+                }
+              },
+              "named": false,
               "value": "iload"
             }
           ]
@@ -2970,11 +3552,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "s(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*v(?:\\\\\\n[ \\t]*)*e"
+                }
+              },
+              "named": false,
               "value": "save"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+                }
+              },
+              "named": false,
               "value": "restore"
             }
           ]
@@ -2989,7 +3587,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*t"
+            }
+          },
+          "named": false,
           "value": "import"
         },
         {
@@ -3178,7 +3784,15 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+              }
+            },
+            "named": false,
             "value": "rep"
           },
           "named": true,
@@ -3187,12 +3801,18 @@
       ]
     },
     "true": {
-      "type": "STRING",
-      "value": "true"
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*e"
+      }
     },
     "false": {
-      "type": "STRING",
-      "value": "false"
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "f(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+      }
     },
     "_definition": {
       "type": "CHOICE",
@@ -3215,7 +3835,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "f(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "function"
         },
         {
@@ -3223,11 +3851,27 @@
           "name": "_function_contents"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "f(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "function"
         }
       ]
@@ -3286,7 +3930,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "procedure"
         },
         {
@@ -3330,11 +3982,27 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "p(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "procedure"
         }
       ]
@@ -3633,7 +4301,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*c"
+            }
+          },
+          "named": false,
           "value": "intrinsic"
         },
         {
@@ -3735,11 +4411,27 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*c"
+            }
+          },
+          "named": false,
           "value": "intrinsic"
         }
       ]
@@ -3951,7 +4643,15 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+              }
+            },
+            "named": false,
             "value": "rep"
           },
           "named": true,
@@ -5213,7 +5913,15 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+                    }
+                  },
+                  "named": false,
                   "value": "rep"
                 },
                 "named": true,
@@ -5430,7 +6138,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*c(?:\\\\\\n[ \\t]*)*f(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*m(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*t"
+            }
+          },
+          "named": false,
           "value": "recformat"
         },
         {
@@ -5490,7 +6206,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "case"
         },
         {
@@ -5579,7 +6303,15 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "d(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*f(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*u(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*t"
+                    }
+                  },
+                  "named": false,
                   "value": "default"
                 },
                 {
@@ -5828,7 +6560,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*f"
+            }
+          },
+          "named": false,
           "value": "if"
         },
         {
@@ -5840,7 +6580,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "then"
         },
         {
@@ -5887,11 +6635,27 @@
           ]
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*f"
+            }
+          },
+          "named": false,
           "value": "if"
         }
       ]
@@ -5900,7 +6664,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*f"
+            }
+          },
+          "named": false,
           "value": "elif"
         },
         {
@@ -5912,7 +6684,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "t(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "then"
         },
         {
@@ -5937,7 +6717,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "else"
         },
         {
@@ -5962,7 +6750,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "f(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r"
+            }
+          },
+          "named": false,
           "value": "for"
         },
         {
@@ -5974,7 +6770,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "d(?:\\\\\\n[ \\t]*)*o"
+            }
+          },
+          "named": false,
           "value": "do"
         },
         {
@@ -5986,11 +6790,27 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "f(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r"
+            }
+          },
+          "named": false,
           "value": "for"
         }
       ]
@@ -6014,7 +6834,15 @@
                     {
                       "type": "ALIAS",
                       "content": {
-                        "type": "STRING",
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "TOKEN",
+                          "content": {
+                            "type": "PATTERN",
+                            "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+                          }
+                        },
+                        "named": false,
                         "value": "rep"
                       },
                       "named": true,
@@ -6035,7 +6863,15 @@
                   }
                 },
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "t(?:\\\\\\n[ \\t]*)*o"
+                    }
+                  },
+                  "named": false,
                   "value": "to"
                 },
                 {
@@ -6053,7 +6889,15 @@
                       "type": "SEQ",
                       "members": [
                         {
-                          "type": "STRING",
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "TOKEN",
+                            "content": {
+                              "type": "PATTERN",
+                              "value": "b(?:\\\\\\n[ \\t]*)*y"
+                            }
+                          },
+                          "named": false,
                           "value": "by"
                         },
                         {
@@ -6095,7 +6939,15 @@
                           {
                             "type": "ALIAS",
                             "content": {
-                              "type": "STRING",
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "TOKEN",
+                                "content": {
+                                  "type": "PATTERN",
+                                  "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+                                }
+                              },
+                              "named": false,
                               "value": "rep"
                             },
                             "named": true,
@@ -6116,7 +6968,15 @@
                         }
                       },
                       {
-                        "type": "STRING",
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "TOKEN",
+                          "content": {
+                            "type": "PATTERN",
+                            "value": "t(?:\\\\\\n[ \\t]*)*o"
+                          }
+                        },
+                        "named": false,
                         "value": "to"
                       },
                       {
@@ -6134,7 +6994,15 @@
                             "type": "SEQ",
                             "members": [
                               {
-                                "type": "STRING",
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "TOKEN",
+                                  "content": {
+                                    "type": "PATTERN",
+                                    "value": "b(?:\\\\\\n[ \\t]*)*y"
+                                  }
+                                },
+                                "named": false,
                                 "value": "by"
                               },
                               {
@@ -6191,7 +7059,15 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "r(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*m"
+                    }
+                  },
+                  "named": false,
                   "value": "random"
                 },
                 {
@@ -6220,7 +7096,15 @@
                   ]
                 },
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "i(?:\\\\\\n[ \\t]*)*n"
+                    }
+                  },
+                  "named": false,
                   "value": "in"
                 },
                 {
@@ -6237,7 +7121,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "w(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "while"
         },
         {
@@ -6249,7 +7141,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "d(?:\\\\\\n[ \\t]*)*o"
+            }
+          },
+          "named": false,
           "value": "do"
         },
         {
@@ -6261,11 +7161,27 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "w(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "while"
         }
       ]
@@ -6274,7 +7190,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*t"
+            }
+          },
+          "named": false,
           "value": "repeat"
         },
         {
@@ -6286,7 +7210,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "u(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*l"
+            }
+          },
+          "named": false,
           "value": "until"
         },
         {
@@ -6303,7 +7235,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "case"
         },
         {
@@ -6332,7 +7272,15 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "e(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+                    }
+                  },
+                  "named": false,
                   "value": "else"
                 },
                 {
@@ -6363,11 +7311,27 @@
           ]
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "e(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d"
+            }
+          },
+          "named": false,
           "value": "end"
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "c(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*e"
+            }
+          },
+          "named": false,
           "value": "case"
         }
       ]
@@ -6376,7 +7340,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "w(?:\\\\\\n[ \\t]*)*h(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "when"
         },
         {
@@ -6466,10 +7438,6 @@
     "double_dollar": {
       "type": "STRING",
       "value": "$$"
-    },
-    "identifier": {
-      "type": "PATTERN",
-      "value": "(?:'[^']*'|[_a-zA-Z]+[a-zA-Z0-9_]*)"
     },
     "anonymous_identifier": {
       "type": "STRING",
@@ -7496,7 +8464,15 @@
           }
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "i(?:\\\\\\n[ \\t]*)*n"
+            }
+          },
+          "named": false,
           "value": "in"
         },
         {
@@ -7576,7 +8552,15 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "STRING",
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "b(?:\\\\\\n[ \\t]*)*y"
+                    }
+                  },
+                  "named": false,
                   "value": "by"
                 },
                 {
@@ -7620,11 +8604,27 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "e(?:\\\\\\n[ \\t]*)*x(?:\\\\\\n[ \\t]*)*i(?:\\\\\\n[ \\t]*)*s(?:\\\\\\n[ \\t]*)*t(?:\\\\\\n[ \\t]*)*s"
+                }
+              },
+              "named": false,
               "value": "exists"
             },
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "f(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*r(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*l(?:\\\\\\n[ \\t]*)*l"
+                }
+              },
+              "named": false,
               "value": "forall"
             }
           ]
@@ -7685,7 +8685,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "r(?:\\\\\\n[ \\t]*)*a(?:\\\\\\n[ \\t]*)*n(?:\\\\\\n[ \\t]*)*d(?:\\\\\\n[ \\t]*)*o(?:\\\\\\n[ \\t]*)*m"
+            }
+          },
+          "named": false,
           "value": "random"
         },
         {
@@ -7700,7 +8708,15 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "r(?:\\\\\\n[ \\t]*)*e(?:\\\\\\n[ \\t]*)*p"
+              }
+            },
+            "named": false,
             "value": "rep"
           },
           "named": true,
@@ -7914,6 +8930,10 @@
     "string": {
       "type": "PATTERN",
       "value": "\"[^\"\\\\]*(?:\\\\(.|\\r?\\n)[^\"\\\\]*)*\""
+    },
+    "identifier": {
+      "type": "PATTERN",
+      "value": "(?:'[^']*'|[_a-zA-Z](?:[a-zA-Z0-9_]|(?:\\\\\\n[ \\t]*)+[a-zA-Z0-9_])*)"
     }
   },
   "extras": [

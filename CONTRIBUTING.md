@@ -199,6 +199,9 @@ Word operators (`div`, `mod`, `in`, `eq`, `subset`, `cat`, etc.) are bare
 identifiers in `binary_operator`'s precedence table; spaces are handled by
 the `extras` rule. Don't bake whitespace into the operator literal.
 
+A line splice inside a word belongs to the token; spacing between tokens
+stays in `extras`.
+
 ## Style
 
 - **Read and exercise every regex or rule before shipping it.** Tree-sitter

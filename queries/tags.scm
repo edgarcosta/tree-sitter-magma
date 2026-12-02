@@ -16,13 +16,12 @@
   . right: [(function_definition !name) (procedure_definition !name)] .)
   @definition.function
 
-;; Match the constructor's prefix: the tags engine accepts only its standard
-;; capture names, so a private helper capture for the constructor is not used.
+;; Require a whole constructor name, allowing LF splices and trailing comments.
 ((assignment
    . left: (identifier) @name
    . (comment)* . ":=" . (comment)*
    . right: (constructor) @definition.function .)
- (#match? @definition.function "^(func|proc)\\b"))
+ (#match? @definition.function "^(f(\\\\\\n[ \\t]*)*u(\\\\\\n[ \\t]*)*n(\\\\\\n[ \\t]*)*c|p(\\\\\\n[ \\t]*)*r(\\\\\\n[ \\t]*)*o(\\\\\\n[ \\t]*)*c)([ \\t\\r\\n]|\\\\\\r?\\n)*(<|//|/\\*)"))
 
 ;; Only the declared type is a definition, not its supertypes or annotations.
 (type_declaration (type . (identifier) @name)) @definition.type
