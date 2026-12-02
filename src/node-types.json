@@ -174,25 +174,7 @@
     ]
   },
   {
-    "type": "parameter",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "...",
-        "named": false
-      },
-      {
-        "type": "identifier",
-        "named": true
-      },
-      {
-        "type": "ref_identifier",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "primary_expression",
+    "type": "expression",
     "named": true,
     "subtypes": [
       {
@@ -326,6 +308,24 @@
     ]
   },
   {
+    "type": "parameter",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "...",
+        "named": false
+      },
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "ref_identifier",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "anonymous_constructor",
     "named": true,
     "fields": {},
@@ -353,7 +353,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -379,7 +379,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -398,7 +398,7 @@
             "named": true
           },
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -408,7 +408,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -424,7 +424,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -469,7 +469,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -545,7 +545,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -576,7 +576,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -720,7 +720,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -755,7 +755,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -783,7 +783,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -908,7 +908,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -918,7 +918,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -928,7 +928,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -939,7 +939,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -964,7 +964,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1009,7 +1009,7 @@
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1028,11 +1028,11 @@
           "named": true
         },
         {
-          "type": "map_constructor",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "map_constructor",
           "named": true
         },
         {
@@ -1051,7 +1051,7 @@
       "required": false,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         },
         {
@@ -1085,7 +1085,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1142,7 +1142,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1162,7 +1162,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1204,7 +1204,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1215,7 +1215,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1230,7 +1230,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1245,7 +1245,7 @@
       "required": false,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1260,7 +1260,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         },
         {
@@ -1289,7 +1289,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1305,7 +1305,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1315,7 +1315,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1325,7 +1325,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1336,7 +1336,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1377,7 +1377,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1388,11 +1388,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -1462,7 +1462,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1472,7 +1472,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1488,7 +1488,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1564,7 +1564,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1574,7 +1574,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1585,11 +1585,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -1733,7 +1733,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1763,7 +1763,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1774,11 +1774,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -1846,7 +1846,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -1861,7 +1861,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1871,7 +1871,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1887,7 +1887,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1897,7 +1897,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1908,11 +1908,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -1941,7 +1941,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -1967,7 +1967,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2002,7 +2002,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -2017,7 +2017,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -2032,7 +2032,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         },
         {
@@ -2141,7 +2141,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2151,7 +2151,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2161,7 +2161,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2187,7 +2187,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2260,7 +2260,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2320,7 +2320,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2355,7 +2355,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -2370,7 +2370,7 @@
       "required": false,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         }
       ]
@@ -2400,7 +2400,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2426,7 +2426,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2436,7 +2436,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2447,11 +2447,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -2470,7 +2470,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2480,7 +2480,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2491,11 +2491,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -2524,7 +2524,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2540,7 +2540,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2550,7 +2550,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2560,7 +2560,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2621,7 +2621,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2632,11 +2632,11 @@
       "required": false,
       "types": [
         {
-          "type": "iter_vars",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "primary_expression",
+          "type": "iter_vars",
           "named": true
         },
         {
@@ -2655,7 +2655,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2665,7 +2665,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2779,7 +2779,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2831,7 +2831,7 @@
         "required": false,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2842,7 +2842,7 @@
       "required": true,
       "types": [
         {
-          "type": "primary_expression",
+          "type": "expression",
           "named": true
         },
         {
@@ -2915,7 +2915,7 @@
             "named": false
           },
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2931,7 +2931,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2955,7 +2955,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]
@@ -2995,7 +2995,7 @@
         "required": true,
         "types": [
           {
-            "type": "primary_expression",
+            "type": "expression",
             "named": true
           }
         ]

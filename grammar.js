@@ -65,8 +65,7 @@ module.exports = grammar({
     supertypes: $ => [
 	$._simple_statement,
 	$._compound_statement,
-	// $.expression,
-	$.primary_expression,
+	$.expression,
 	$.parameter,
 	$.aggregate
     ],
@@ -125,11 +124,11 @@ module.exports = grammar({
 	),
 
 	expression_statement: $ => commaSep1(
-	    choice($.primary_expression, $.print_level_statement)),
+	    choice($.expression, $.print_level_statement)),
 
 	return_statement: $ => seq(
 	    "return",
-	    optional(commaSep1($.primary_expression))
+	    optional(commaSep1($.expression))
 	),
 
 
@@ -146,37 +145,37 @@ module.exports = grammar({
 	eval_expression: $ => prec.left(PREC.eval, seq(
 	    'eval',
 	    // can be anything that evaluates to a string!
-	    $.primary_expression
+	    $.expression
 	)),
 
 	print_statement: $ => seq(
 	    choice('print', 'printf', 'fprintf'),
-	    commaSep1(choice($.primary_expression, $.print_level_statement))
+	    commaSep1(choice($.expression, $.print_level_statement))
 	),
 
 	vprint_statement: $ => seq(
 	    choice('vprint', 'vprintf'),
 	    field('flag', $.identifier),
-	    optional(seq(',', field('n', $.primary_expression))),
+	    optional(seq(',', field('n', $.expression))),
 	    ':',
-	    commaSep1(choice($.primary_expression, $.print_level_statement))
+	    commaSep1(choice($.expression, $.print_level_statement))
 	),
 
 	read_statement: $ => seq(
 	    choice('read', 'readi'),
 	    field('identifier', $.identifier),
-	    optional(seq(',', field('prompt', $.primary_expression)))
+	    optional(seq(',', field('prompt', $.expression)))
 	),
 
 	print_level_statement: $ => seq(
-	    $.primary_expression,
+	    $.expression,
 	    ':',
 	    choice('Default' , 'Maximal', 'Minimal', 'Magma', 'Hex', 'Latex')
 	),
 	
 	assert_statement: $ => seq(
 	    choice('assert', 'assert2', 'assert3'),
-	    $.primary_expression,
+	    $.expression,
 	),
 
 	require_statement: $ => choice(
@@ -186,14 +185,14 @@ module.exports = grammar({
 
 	_require: $ => seq(
 	    'require',
-	    $.primary_expression,
+	    $.expression,
 	    ':',
-	    commaSep1($.primary_expression),
+	    commaSep1($.expression),
 	),
 	
 	_require_cond: $ => seq(
 	    choice('requirege', 'requirerange'),
-	    commaSep1($.primary_expression)
+	    commaSep1($.expression)
 	),
 
 	time_statement: $ => seq(
@@ -222,7 +221,7 @@ module.exports = grammar({
 	// MAYBE: should these be directives? This is purely organizational, doesn't affect parsing directly.
 	local_statement: $ => seq(
 	    'local',
-	    commaSep1($.primary_expression),
+	    commaSep1($.expression),
 	),
 	
 	attribute_declaration: $ => seq(
@@ -260,11 +259,11 @@ module.exports = grammar({
 	error_statement: $ => seq(
 	    'error',
 	    choice(
-		commaSep1($.primary_expression),
+		commaSep1($.expression),
 		seq('if',
-		    field('condition', $.primary_expression),
+		    field('condition', $.expression),
 		    ',',
-		    commaSep1($.primary_expression)))
+		    commaSep1($.expression)))
 	),
 
 	// MAYBE: consider moving 'not' to separate function
@@ -281,7 +280,7 @@ module.exports = grammar({
 	    // @ts-ignore
 	    return choice(...table.map(([operator, precedence]) => prec.left(precedence, seq(
 		field('operator', operator),
-		field('right', $.primary_expression),
+		field('right', $.expression),
 	    ))));
 	},
 
@@ -323,25 +322,25 @@ module.exports = grammar({
 
 	    // @ts-ignore
 	    return choice(...table.map(([fn, operator, precedence]) => fn(precedence, seq(
-		field('left', $.primary_expression),
+		field('left', $.expression),
 		// @ts-ignore
 		field('operator', operator),
-		field('right', $.primary_expression),
+		field('right', $.expression),
 	    ))));
 	},
 	
 	group_relation : $ => prec.left(PREC.eq, seq(
-	    field('left', $.primary_expression),
+	    field('left', $.expression),
 	    '=',
-	    field('right', $.primary_expression)
+	    field('right', $.expression)
 	)),
 	
 	ternary_operator: $ => prec.right(PREC.ternary, seq(
-	    field('conditional', $.primary_expression),
+	    field('conditional', $.expression),
 	    'select',
-	    field('then', $.primary_expression),
+	    field('then', $.expression),
 	    'else',
-	    field('else', $.primary_expression))
+	    field('else', $.expression))
 	),
 
 	reduct_operator: $ => {
@@ -350,16 +349,16 @@ module.exports = grammar({
 	    // @ts-ignore
 	    return choice(...table.map((sym) => prec.left(PREC.reduct, seq(
 		field('operator', '&' + sym),
-		field('right', $.primary_expression),
+		field('right', $.expression),
 	    ))));
 	},
 	
 	where_expression: $ => prec.left(PREC.where, seq(
-	    field('value', $.primary_expression),
+	    field('value', $.expression),
 	    'where',
 	    commaSep1(field('variables', choice($.identifier, $.anonymous_identifier))),
 	    field('operator', choice('is', ':=')),
-	    field('definition', $.primary_expression),
+	    field('definition', $.expression),
 	)),
 	
 	boolean_operator: $ => {
@@ -370,10 +369,10 @@ module.exports = grammar({
 	    ];
 	    // @ts-ignore
 	    return choice(...table.map(([operator, precedence]) => prec.left(precedence, seq(
-		field('left', $.primary_expression),
+		field('left', $.expression),
 		// @ts-ignore
 		field('operator', operator),
-		field('right', $.primary_expression),
+		field('right', $.expression),
 	    ))));
 	},
 	
@@ -397,7 +396,7 @@ module.exports = grammar({
 
 	exit_directive: $ => seq(
 	    choice('quit', 'exit'),
-	    optional($.primary_expression)
+	    optional($.expression)
 	),
 	
 	forward: $ => seq(
@@ -407,7 +406,7 @@ module.exports = grammar({
 
 	delete: $ => seq(
 	    'delete',
-	    commaSep1($.primary_expression)
+	    commaSep1($.expression)
 	),
 
 	load_directive: $ => seq(
@@ -430,17 +429,15 @@ module.exports = grammar({
 
 	// --- Expressions ---
 
-	// expression: $ => $.primary_expression,
-
 	parenthesized_expression: $ => prec(
 	    PREC.parenthesized_expression,
 	    seq(
 		'(',
-		$.primary_expression,
+		$.expression,
 		')'
 	    )),
 
-	primary_expression: $ => choice(
+	expression: $ => choice(
 	    $.identifier,
 	    $.anonymous_identifier,
 	    $.integer,
@@ -540,7 +537,7 @@ module.exports = grammar({
 	optional_parameter: $ => seq(
 	    field('name', $.identifier),
 	    ':=',
-	    field('value', $.primary_expression),
+	    field('value', $.expression),
 	),
 
 	intrinsic_definition: $ => seq(
@@ -609,7 +606,7 @@ module.exports = grammar({
 
 	argument_list: $ => seq(
 	    '(',
-	    optional(commaSep1(field('argument', $.primary_expression))),
+	    optional(commaSep1(field('argument', $.expression))),
 	    optional($._optional_argument_list),
 	    ')',
 	),
@@ -621,7 +618,7 @@ module.exports = grammar({
 	optional_argument: $ => seq(
 	    field('argument', $.identifier),
 	    optional(seq(':=',
-			 field('default_value', $.primary_expression)))
+			 field('default_value', $.expression)))
 	),
 
 	_assignment: $ => choice(
@@ -640,19 +637,19 @@ module.exports = grammar({
 
 	    return choice(...table.map((symbol) =>
 		seq(
-		    field('left', $.primary_expression),
+		    field('left', $.expression),
 		    field('operator', symbol + ':='),
-		    field('right', $.primary_expression)
+		    field('right', $.expression)
 		)));
 	},
 
 	_left_hand_side: $ => commaSep1(
 	    field('left', choice(
-		$.primary_expression,
+		$.expression,
 		$.anonymous_constructor
 	    ))),
 
-	_right_hand_side: $ => commaSep1(field('right', $.primary_expression)),
+	_right_hand_side: $ => commaSep1(field('right', $.expression)),
 
 	anonymous_constructor: $ => seq(
 	    $.anonymous_identifier,
@@ -684,16 +681,16 @@ module.exports = grammar({
 	
 	_backquote: $ => seq(
 	    prec.left(PREC.backquote, seq(
-		$.primary_expression,
+		$.expression,
 		'`',
 		$.identifier))
 	),
 
 	_double_backquote: $ => seq(
 	    prec.left(PREC.backquote, seq(
-		$.primary_expression,
+		$.expression,
 		'``',
-		$.primary_expression))
+		$.expression))
 	),
 
 	// Constructors
@@ -708,8 +705,8 @@ module.exports = grammar({
 	    field('name', $.identifier),
 	    '<',
 	    choice(
-		commaSep1($.primary_expression),
-		seq(optional(commaSep1($.primary_expression)),
+		commaSep1($.expression),
+		seq(optional(commaSep1($.expression)),
 		    optional($.constructor_elements),
 		    optional($.constructor_options),
 		   )),
@@ -719,7 +716,7 @@ module.exports = grammar({
 	simple_assignment: $ => seq(
 	    field('name', identifierOrRep($)),
 	    ':=',
-	    field('value', $.primary_expression)
+	    field('value', $.expression)
 	),
 
 	constructor_elements: $ => seq(
@@ -729,7 +726,7 @@ module.exports = grammar({
 	    // as well as optional arguments in func
 	    '|',
 	    optional(commaSep1(
-		choice($.primary_expression,
+		choice($.expression,
 		       $.simple_assignment,
 		       $.map_constructor)))
 	),
@@ -737,20 +734,20 @@ module.exports = grammar({
 	constructor_options: $ => seq(
 	    ':',
 	    optional(commaSep1(
-		choice($.primary_expression,
+		choice($.expression,
 		       $.simple_assignment)))
 	),
 
 	map_constructor: $ => seq(
-	    field('domain_element', $.primary_expression),
+	    field('domain_element', $.expression),
 	    ':->',
-	    field('image', $.primary_expression)
+	    field('image', $.expression)
 	),
 	
 	field_definition: $ => seq(
 	    field('name', $.identifier),
 	    ':',
-	    field('type', $.primary_expression)
+	    field('type', $.expression)
 	),
 
 	recformat_constructor: $ => seq(
@@ -763,14 +760,14 @@ module.exports = grammar({
 	case_constructor: $ => seq(
 	    'case',
 	    '<',
-	    $.primary_expression,
+	    $.expression,
 	    '|',
 	    commaSep1(seq(
-		field('match', $.primary_expression),
+		field('match', $.expression),
 		':',
-		field('consequence', $.primary_expression))),
+		field('consequence', $.expression))),
 	    optional(seq('default', ':',
-			 field('default', $.primary_expression))),
+			 field('default', $.expression))),
 	    '>'
 	),
 
@@ -782,7 +779,7 @@ module.exports = grammar({
 
 	cycle_or_commutator: $ => seq(
 	    '(',
-	    commaSep2($.primary_expression),
+	    commaSep2($.expression),
 	    ')'
 	),
     
@@ -807,7 +804,7 @@ module.exports = grammar({
 	
 	if_statement: $ => seq(
 	    'if',
-	    field('condition', $.primary_expression),
+	    field('condition', $.expression),
 	    'then',
 	    optional(field('consequence', $.block)),
 	    repeat(field('elif', $.elif_clause)),
@@ -818,7 +815,7 @@ module.exports = grammar({
 
 	elif_clause: $ => seq(
 	    'elif',
-	    field('condition', $.primary_expression),
+	    field('condition', $.expression),
 	    'then',
 	    optional(field('consequence', $.block)),
 	),
@@ -840,18 +837,18 @@ module.exports = grammar({
 
 	for_quantifier: $ => choice(
 	    commaSep1(seq(identifierOrRep($),
-		':=', field('from', $.primary_expression),
-		'to', field('to', $.primary_expression),
+		':=', field('from', $.expression),
+		'to', field('to', $.expression),
 		optional(seq(
-		    'by', field('by', $.primary_expression)))
+		    'by', field('by', $.expression)))
 			 )),
-	    choice(commaSep1($.primary_expression),
-		   seq('random', commaSep1($.identifier), 'in', $.primary_expression))
+	    choice(commaSep1($.expression),
+		   seq('random', commaSep1($.identifier), 'in', $.expression))
 	),
 
 	while_statement: $ => seq(
 	    'while',
-	    field('condition', $.primary_expression),
+	    field('condition', $.expression),
 	    'do',
 	    field('body', $.block),
 	    'end',
@@ -862,14 +859,14 @@ module.exports = grammar({
 	    'repeat',
 	    field('body', $.block),
 	    'until',
-	    field('condition', $.primary_expression),
+	    field('condition', $.expression),
 	),
 	
 
 	// MAYBE: consider renaming "matchee"
 	case_statement: $ => seq(
 	    'case',
-	    field('matchee', $.primary_expression),
+	    field('matchee', $.expression),
 	    ':',
 	    repeat1($.when_clause),
 	    optional(seq('else', optional(':'), field('else', $.block))),
@@ -879,7 +876,7 @@ module.exports = grammar({
 	
 	when_clause: $ => seq(
 	    'when',
-	    field('match', commaSep1($.primary_expression)),
+	    field('match', commaSep1($.expression)),
 	    ':',
 	    field('consequence', optional($.block))
 	),
@@ -926,9 +923,9 @@ module.exports = grammar({
 	multiset: $ => aggregate_of($, '{*', '*}', true),
 
 	two_tuple: $ => prec.left(PREC.arrow, seq(
-	    field('left', $.primary_expression),
+	    field('left', $.expression),
 	    '->',
-	    field('right', $.primary_expression)
+	    field('right', $.expression)
 	)),
 
 				     
@@ -938,7 +935,7 @@ module.exports = grammar({
 	    commaSep1(field('variable', $.identifier)),
 	    field('index', optional(seq('->', $.identifier))),
 	    'in',
-	    $.primary_expression
+	    $.expression
 	),
 	
 	aggregate: $ => choice(
@@ -955,10 +952,10 @@ module.exports = grammar({
 
 
 	range: $ => seq(
-	    field('start', $.primary_expression),
+	    field('start', $.expression),
 	    '..',
-	    field('end', $.primary_expression),
-	    optional(seq('by', field('by', $.primary_expression)))
+	    field('end', $.expression),
+	    optional(seq('by', field('by', $.expression)))
 	),
 
 
@@ -983,7 +980,7 @@ module.exports = grammar({
 
 	
 	seq_slice: $ => prec.left(PREC.sq_bracket, seq(
-	    field('parent', $.primary_expression),
+	    field('parent', $.expression),
 	    commaSep1($.seqenum))
 	),
 
@@ -1046,7 +1043,7 @@ function commaSep2(rule) {
    // Function sets: {!1, 2, 3!}
 	    seq(
 		'{!',
-		optional(commaSep1($.primary_expression)),
+		optional(commaSep1($.expression)),
 		'!}'
 	    )
 
@@ -1062,7 +1059,7 @@ function sep1(rule, separator) {
 // The literal `'rep'` aliased to `$.identifier` causes tree-sitter's
 // keyword-extraction machinery to treat `rep` as a keyword when parsing a
 // `representative_of_set`, and as an identifier otherwise. The four call
-// sites below (primary_expression, _callable, _simple_assignment,
+// sites below (expression, _callable, _simple_assignment,
 // for_quantifier) are the positions where `rep` can appear as an ordinary
 // name; it is possible there is a cleaner way to achieve the same effect.
 function repIdentifier($) {
@@ -1078,12 +1075,12 @@ function aggregate_of($, left, right, has_universe) {
 	    left,
 	    // universe
 	    optional(has_universe ? seq(
-		field('universe', $.primary_expression),
+		field('universe', $.expression),
 		'|'
 	    ) : seq()),
 	    // elements
 	    optional(
-		choice(commaSep1($.primary_expression), $.range)
+		choice(commaSep1($.expression), $.range)
 	    ),
 	    // specify parent(s) of element(s)
 	    optional(
@@ -1091,7 +1088,7 @@ function aggregate_of($, left, right, has_universe) {
 		    $.iter_vars,
 		    // conditions
 		    optional(
-			seq('|', field('condition', $.primary_expression)))
+			seq('|', field('condition', $.expression)))
 		   )),
 	    right
 	);

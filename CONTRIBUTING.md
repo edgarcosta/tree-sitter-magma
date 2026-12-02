@@ -162,7 +162,7 @@ Magma rejection at runtime ≠ tree-sitter rejection — only put a test in
 ### Definitions vs compound statements
 
 `function_definition`, `procedure_definition`, and `intrinsic_definition` all
-live in the `_definition` supertype (under `primary_expression`). At top
+live in the `_definition` supertype (under `expression`). At top
 level they parse as `(expression_statement (function_definition …))`. New
 definition-like constructs go there, not into `_compound_statement`.
 
