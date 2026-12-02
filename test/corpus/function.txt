@@ -479,3 +479,26 @@ p := procedure(~x, y, ... : Default := 1) end procedure;
         (ref_identifier (identifier))
         (identifier)
         (optional_parameter name: (identifier) value: (integer))))))
+
+================================================================================
+Inline function with an optional default
+================================================================================
+
+f := func<x : Offset := 1 | x + Offset>;
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment
+    left: (identifier)
+    right: (constructor
+      name: (identifier)
+      (identifier)
+      (constructor_elements
+        (constructor_options
+          (simple_assignment
+            name: (identifier)
+            value: (integer)))
+        (binary_operator
+          left: (identifier)
+          right: (identifier))))))

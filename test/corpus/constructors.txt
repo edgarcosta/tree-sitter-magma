@@ -145,3 +145,53 @@ G<a,b,c,d,e> := quo< GrpFP : FreeGroup(5) | [] >;
             arguments: (argument_list
               argument: (integer))))
         (seqenum)))))
+
+================================================================================
+Quotient constructor with options on both sides of the bar
+================================================================================
+
+F := FreeGroup(1);
+quo< GrpPC : F | F.1^2 : Check := true >;
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment
+    left: (identifier)
+    right: (call
+      function: (identifier)
+      arguments: (argument_list
+        argument: (integer))))
+  (expression_statement
+    (constructor
+      name: (identifier)
+      (identifier)
+      (constructor_elements
+        (constructor_options
+          (identifier))
+        (binary_operator
+          left: (binary_operator
+            left: (identifier)
+            right: (integer))
+          right: (integer)))
+      (constructor_options
+        (simple_assignment
+          name: (identifier)
+          value: (true))))))
+
+================================================================================
+Ideal constructor with no elements
+================================================================================
+
+ideal< Integers() | >;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (constructor
+      name: (identifier)
+      (call
+        function: (identifier)
+        arguments: (argument_list))
+      (constructor_elements))))
