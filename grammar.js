@@ -494,20 +494,20 @@ module.exports = grammar({
 	
 	_function_contents: $ => seq(
 	    optional(field('name', $.identifier)),
-	    field('parameters', $.parameters),
+	    field('parameters', alias($._function_parameters, $.parameters)),
 	    field('body', optional($.block)),
 	),
 	
 	procedure_definition: $ => seq(
 	    'procedure',
-	    $._function_contents,
+	    optional(field('name', $.identifier)),
+	    field('parameters', $.parameters),
+	    field('body', optional($.block)),
 	    'end',
 	    'procedure',
 	),
 
-	_parameter_list: $ => choice(
-	    seq(commaSep1($.parameter), optional($._optional_parameters)),
-	    $._optional_parameters),
+	_function_parameters: $ => routineParameters($, choice($.identifier, '...')),
 
 	_optional_parameters: $ => seq(
 	    ':',
@@ -516,15 +516,10 @@ module.exports = grammar({
 		     )
 	),
 	
-	parameters: $ => seq(
-	    '(',
-	    optional($._parameter_list),
-	    ')'
-	),
+	parameters: $ => routineParameters($, $.parameter),
 
 	parameter: $ => choice(
 	    $.identifier,
-	    $.typed_identifier,
 	    $.ref_identifier,
 	    '...'
 	),
@@ -1014,6 +1009,17 @@ module.exports = grammar({
 
 });
 
+
+function routineParameters($, parameter) {
+    return seq(
+        '(',
+        optional(choice(
+            seq(commaSep1(parameter), optional($._optional_parameters)),
+            $._optional_parameters,
+        )),
+        ')',
+    );
+}
 
 // Stolen from tree-sitter-python:
 /**

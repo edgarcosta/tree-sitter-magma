@@ -188,10 +188,6 @@
       {
         "type": "ref_identifier",
         "named": true
-      },
-      {
-        "type": "typed_identifier",
-        "named": true
       }
     ]
   },

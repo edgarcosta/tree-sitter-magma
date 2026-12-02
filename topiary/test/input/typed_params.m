@@ -1,7 +1,9 @@
-procedure Foo(x::RngIntElt,y::SeqEnum)
+intrinsic Foo(x::RngIntElt,y::SeqEnum) -> SeqEnum
+{Return a copy of y.}
    return [y[i]:i in [1..#y]];
-end procedure;
+end intrinsic;
 
-procedure Bar(S::SetIndx,k::RngIntElt)
-return S;
-end procedure;
+intrinsic Bar(~S::SetIndx,k::RngIntElt)
+{Include k in S.}
+Include(~S,k);
+end intrinsic;

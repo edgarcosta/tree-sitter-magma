@@ -9,7 +9,7 @@ result:=DoStuff(arg1,
 f(a, b, c);
 
 function ManyParams(p1,
-  p2::RngIntElt,
+  p2,
   p3)
 return p1+p2;
 end function;

@@ -454,3 +454,28 @@ a, b := function() return 1, "a"; end function();
             (integer)
             (string))))
       arguments: (argument_list))))
+
+================================================================================
+Variadic routines with optional defaults
+================================================================================
+
+function f(x, ... : Default := 1) return x; end function;
+p := procedure(~x, y, ... : Default := 1) end procedure;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (function_definition
+      name: (identifier)
+      parameters: (parameters
+        (identifier)
+        (optional_parameter name: (identifier) value: (integer)))
+      body: (block (return_statement (identifier)))))
+  (assignment
+    left: (identifier)
+    right: (procedure_definition
+      parameters: (parameters
+        (ref_identifier (identifier))
+        (identifier)
+        (optional_parameter name: (identifier) value: (integer))))))

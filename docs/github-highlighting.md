@@ -79,7 +79,7 @@ same `src/`.
 tree-sitter test
 ```
 
-- 281 corpus tests across 31 files pass, including 7 error-detection cases
+- 285 corpus tests across 31 files pass, including 10 error-detection cases
   for malformed input in `test/corpus/invalid.txt`.
 - 8 highlight fixtures in `test/highlight/` with 330 assertions pass. They
   cover keywords, operators, constructors, directives, definitions, bindings,
