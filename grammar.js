@@ -188,6 +188,7 @@ module.exports = grammar({
 	    'require',
 	    $.primary_expression,
 	    ':',
+	    optional($._error_kind),
 	    commaSep1($.primary_expression),
 	),
 	
@@ -260,12 +261,15 @@ module.exports = grammar({
 	error_statement: $ => seq(
 	    'error',
 	    choice(
-		commaSep1($.primary_expression),
+		seq(optional($._error_kind), commaSep1($.primary_expression)),
 		seq('if',
 		    field('condition', $.primary_expression),
 		    ',',
+		    optional($._error_kind),
 		    commaSep1($.primary_expression)))
 	),
+
+	_error_kind: $ => seq(field('kind', $.identifier), ':'),
 
 	// MAYBE: consider moving 'not' to separate function
 	

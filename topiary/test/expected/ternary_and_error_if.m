@@ -4,5 +4,7 @@ intrinsic Foo(n::RngIntElt) -> MonStgElt
     t := n gt 0 select "positive" else n lt 0 select "negative" else "zero";
     error if not IsPrime(n), "n must be prime";
     error if n eq 0, "n must be nonzero";
+    error NotImplemented: "x";
+    error if false, NotImplemented: "x";
     return s;
 end intrinsic;
