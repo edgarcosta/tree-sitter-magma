@@ -443,6 +443,10 @@
   "error" @append_space
 )
 
+(error_statement
+  ":" @append_space
+)
+
 ;; error if cond, msg — the conditional form: `error if NOT separable, "..."`
 (error_statement
   "if" @prepend_space @append_space
